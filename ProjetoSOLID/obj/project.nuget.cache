@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "dgSpecHash": "P876AfV2vzI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\AMS\\source\\repos\\CRUD SOLID\\ProjetoSOLID\\ProjetoSOLID.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.2\\microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\mysqlconnector\\2.5.0\\mysqlconnector.2.5.0.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.33\\microsoft.windowsdesktop.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.33\\microsoft.netcore.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.33\\microsoft.aspnetcore.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\AMS\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.33\\microsoft.netcore.app.host.win-x64.8.0.33.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "O pacote 'MySqlConnector' 2.5.0 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-473q-m89c-ghf8",
+      "projectPath": "C:\\Users\\AMS\\source\\repos\\CRUD SOLID\\ProjetoSOLID\\ProjetoSOLID.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\AMS\\source\\repos\\CRUD SOLID\\ProjetoSOLID\\ProjetoSOLID.csproj",
+      "libraryId": "MySqlConnector",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProjetoSOLID/ProjetoSOLID.csproj" Id="5b180506-1cce-4c89-8ffd-54d23ae66758" />
+  <Project Path="ProjetoSOLID.Tests/ProjetoSOLID.Tests.csproj" Id="9a283219-4c7e-4e92-8b9f-73a1b9012345" />
+</Solution>

@@ -1,0 +1,40 @@
+name: .NET Build, Test & Publish Windows Forms Artifact
+
+on:
+  push:
+    branches: [ "main", "master", "**" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build solution (Release)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Run automated unit tests (xUnit)
+        run: dotnet test ProjetoSOLID.Tests/ProjetoSOLID.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish Windows Forms application
+        run: dotnet publish ProjetoSOLID/ProjetoSOLID.csproj --configuration Release --output ./publish/ProjetoSOLID-WinForms
+
+      - name: Upload Windows Forms compiled artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProjetoSOLID-WinForms-Release
+          path: ./publish/ProjetoSOLID-WinForms
+          if-no-files-found: error
