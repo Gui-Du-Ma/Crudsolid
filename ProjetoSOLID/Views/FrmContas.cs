@@ -218,35 +218,49 @@ namespace ProjetoSOLID.Views
 
         private void CarregarClientesCombo()
         {
-            var clientes = _clienteController.ListarTodos();
-            _cmbCliente.DataSource = clientes;
-            _cmbCliente.DisplayMember = "Nome";
-            _cmbCliente.ValueMember = "Id";
+            try
+            {
+                var clientes = _clienteController.ListarTodos();
+                _cmbCliente.DataSource = clientes;
+                _cmbCliente.DisplayMember = "Nome";
+                _cmbCliente.ValueMember = "Id";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao carregar clientes: {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void CarregarGrid()
         {
-            var contas = _contaController.ListarTodas()
-                .Select(c => new
-                {
-                    c.Id,
-                    Numero = c.NumeroConta,
-                    c.Agencia,
-                    Modalidade = c.TipoConta,
-                    Titular = c.Cliente?.Nome ?? $"Cliente #{c.ClienteId}",
-                    CPF = c.Cliente?.Cpf ?? "-",
-                    ClienteId = c.ClienteId,
-                    Saldo = c.Saldo.ToString("C2"),
-                    TaxaManutencaoBase = c.TaxaManutencaoBase.ToString("C2"),
-                    DescontoServicos = $"{c.PercentualDescontoServicos * 100:0}%",
-                    TarifaTotalMensal = _contaController.CalcularTarifaTotal(c.Id).ToString("C2")
-                })
-                .ToList();
-
-            _dgvContas.DataSource = contas;
-            if (_dgvContas.Columns["ClienteId"] != null)
+            try
             {
-                _dgvContas.Columns["ClienteId"].Visible = false;
+                var contas = _contaController.ListarTodas()
+                    .Select(c => new
+                    {
+                        c.Id,
+                        Numero = c.NumeroConta,
+                        c.Agencia,
+                        Modalidade = c.TipoConta,
+                        Titular = c.Cliente?.Nome ?? $"Cliente #{c.ClienteId}",
+                        CPF = c.Cliente?.Cpf ?? "-",
+                        ClienteId = c.ClienteId,
+                        Saldo = c.Saldo.ToString("C2"),
+                        TaxaManutencaoBase = c.TaxaManutencaoBase.ToString("C2"),
+                        DescontoServicos = $"{c.PercentualDescontoServicos * 100:0}%",
+                        TarifaTotalMensal = _contaController.CalcularTarifaTotal(c.Id).ToString("C2")
+                    })
+                    .ToList();
+
+                _dgvContas.DataSource = contas;
+                if (_dgvContas.Columns["ClienteId"] != null)
+                {
+                    _dgvContas.Columns["ClienteId"].Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao carregar contas: {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -414,7 +428,7 @@ namespace ProjetoSOLID.Views
                 var conta = _contaController.ObterPorId(contaId);
                 if (conta != null)
                 {
-                    _numSaldoInicial.Value = conta.Saldo;
+                    _numSaldoInicial.Value = Math.Clamp(conta.Saldo, _numSaldoInicial.Minimum, _numSaldoInicial.Maximum);
                     _lblSaldoDestaque.Text = $"Saldo Atual: {conta.Saldo:C2}";
                 }
             }

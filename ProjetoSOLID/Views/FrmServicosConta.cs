@@ -117,7 +117,7 @@ namespace ProjetoSOLID.Views
                 "TarifaPadraoCalculator (Padrão por Modalidade)",
                 "TarifaVipPorSaldoCalculator (Isento se Saldo >= R$ 10.000)"
             });
-            _cmbRegraTarifaOcp.SelectedIndex = 0;
+            _cmbRegraTarifaOcp.SelectedIndex = _servicoController.ObterNomeRegraTarifa().Contains("VIP", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
             _cmbRegraTarifaOcp.SelectedIndexChanged += (_, _) => AlterarCalculadoraOcp();
 
             _lblInfoConta = new Label
@@ -208,9 +208,9 @@ namespace ProjetoSOLID.Views
             _lblResumoTarifas = new Label
             {
                 Text = "Total de Taxas Mensais da Conta: R$ 0,00",
-                Location = new Point(16, 13),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                Location = new Point(16, 15),
+                Size = new Size(1015, 24),
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(30, 58, 138)
             };
             pnlResumo.Controls.Add(_lblResumoTarifas);
