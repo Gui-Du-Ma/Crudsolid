@@ -2,7 +2,7 @@
 
 Sistema bancário desktop desenvolvido em **C# (.NET 8 Windows Forms)** aplicando rigorosamente a arquitetura **MVC**, os **5 princípios SOLID**, persistência em **MySQL** (`MySqlConnector`), **Testes Automatizados (`xUnit`)** e **Integração Contínua (`GitHub Actions`)** com publicação automática de artefato executável.
 
----
+--- 
 
 ## 1. Domínio e Relacionamento Muitos-para-Muitos (N:N)
 
